@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}To‑Do{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To‑Do</h1>
+            <p class="subtitle">A tiny Flask app for learning CRUD</p>
+        </header>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="flash">
+              {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+        <footer>
+            <p>Built with Flask • <a href="https://flask.palletsprojects.com/">Docs</a></p>
+        </footer>
+    </div>
+</body>
+</html>

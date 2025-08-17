@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+pytest
+black
+ruff
+mypy
+gunicorn
